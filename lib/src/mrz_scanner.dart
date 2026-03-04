@@ -112,7 +112,7 @@ class MrzScanner {
 
       return await _cameraController!.takePicture();
     } catch (e) {
-      debugPrint('[MrzScanner] takePicture error: $e');
+      if (kDebugMode) debugPrint('[MrzScanner] takePicture error: $e');
       return null;
     }
   }
@@ -129,9 +129,9 @@ class MrzScanner {
   /// because the card is centred, not bottom-aligned.
   Future<MrzResult> processCapturedImage(File imageFile) async {
     if (!imageFile.existsSync()) {
-      throw ScanException(
+      throw const ScanException(
         ScanErrorCode.imageReadFailed,
-        'File not found: ${imageFile.path}',
+        'Image file not found or inaccessible.',
       );
     }
 
@@ -155,18 +155,22 @@ class MrzScanner {
     try {
       boostedFile = await ImagePreprocessor.boostContrast(imageFile);
     } catch (e) {
-      debugPrint('[MrzScanner] contrast boost failed: $e');
+      if (kDebugMode) debugPrint('[MrzScanner] contrast boost failed: $e');
     }
 
     if (boostedFile != null) {
-      final pass2Text = await _runOcr(boostedFile);
+      try {
+        final pass2Text = await _runOcr(boostedFile);
 
-      if (pass2Text.isNotEmpty) {
-        final result = MrzParser.tryParse(pass2Text);
-        if (result != null) {
-          await _hapticSuccess();
-          return result;
+        if (pass2Text.isNotEmpty) {
+          final result = MrzParser.tryParse(pass2Text);
+          if (result != null) {
+            await _hapticSuccess();
+            return result;
+          }
         }
+      } finally {
+        _deleteSilently(boostedFile);
       }
     }
 
@@ -195,7 +199,7 @@ class MrzScanner {
           .processImage(InputImage.fromFile(file));
       return recognized.text.trim();
     } catch (e) {
-      debugPrint('[MrzScanner] OCR error: $e');
+      if (kDebugMode) debugPrint('[MrzScanner] OCR error: $e');
       return '';
     }
   }
@@ -267,6 +271,12 @@ class MrzScanner {
       await HapticFeedback.mediumImpact();
       await Future.delayed(const Duration(milliseconds: 80));
       await HapticFeedback.lightImpact();
+    } catch (_) {}
+  }
+
+  void _deleteSilently(File file) {
+    try {
+      if (file.existsSync()) file.deleteSync();
     } catch (_) {}
   }
 }

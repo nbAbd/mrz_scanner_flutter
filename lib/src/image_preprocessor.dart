@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:math';
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
@@ -158,9 +159,14 @@ class ImagePreprocessor {
 
   // ── Private ────────────────────────────────────────────────────────────────
 
+  static final _secureRandom = Random.secure();
+
   static Future<File> _tmpFile(String prefix) async {
     final dir = Directory.systemTemp;
-    final ts = DateTime.now().microsecondsSinceEpoch;
-    return File('${dir.path}/$prefix$ts.png');
+    final hex = List.generate(
+      16,
+      (_) => _secureRandom.nextInt(256).toRadixString(16).padLeft(2, '0'),
+    ).join();
+    return File('${dir.path}/$prefix$hex.png');
   }
 }

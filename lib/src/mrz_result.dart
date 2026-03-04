@@ -126,21 +126,16 @@ class MrzResult {
       );
 
   @override
-  String toString() => '''
-MrzResult(
-  format       : ${format.label}
-  documentType : $documentType
-  country      : $countryCode
-  name         : $fullName
-  docNumber    : $documentNumber
-  nationality  : $nationalityCode
-  birthDate    : ${birthDate.toIso8601String().split('T').first}
-  sex          : ${sex.name}
-  expiryDate   : ${expiryDate.toIso8601String().split('T').first}
-  optional1    : $optionalData1
-  optional2    : $optionalData2
-  checksumOK   : $checksumValid
-)''';
+  String toString() => 'MrzResult('
+      'format: ${format.label}, '
+      'country: $countryCode, '
+      'docNumber: ${_redact(documentNumber)}, '
+      'checksumOK: $checksumValid)';
+
+  static String _redact(String value) {
+    if (value.length <= 3) return '***';
+    return '${value.substring(0, 2)}${'*' * (value.length - 2)}';
+  }
 
   @override
   bool operator ==(Object other) =>
