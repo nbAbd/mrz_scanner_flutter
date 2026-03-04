@@ -9,8 +9,8 @@ import 'package:mrz_scanner_flutter/src/mrz_format.dart';
 import 'package:mrz_scanner_flutter/src/mrz_result.dart';
 import 'package:mrz_scanner_flutter/src/scan_exception.dart';
 
-import 'image_preprocessor.dart';
 import 'mrz_parser.dart';
+import 'src/image_preprocessor.dart';
 
 /// MrzScanner — manual photo capture with two-pass OCR strategy.
 ///

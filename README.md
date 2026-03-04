@@ -44,6 +44,12 @@ minSdkVersion 21
 
 #### iOS
 
+Set the minimum deployment target to **15.5** in `ios/Podfile`:
+
+```ruby
+platform :ios, '15.5'
+```
+
 Add to `ios/Runner/Info.plist`:
 
 ```xml
