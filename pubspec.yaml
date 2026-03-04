@@ -1,0 +1,36 @@
+name: mrz_scanner_flutter
+description: >
+  A Flutter package for MRZ (Machine Readable Zone) scanning from identity
+  documents. Supports TD1 (ID cards), TD2, and TD3 (passports) with manual
+  photo capture, on-device OCR via Google ML Kit, checksum-driven OCR
+  correction, and structured result extraction. Fully on-device — no servers.
+version: 1.0.0
+homepage: https://github.com/yourorg/mrz_scanner_flutter
+repository: https://github.com/yourorg/mrz_scanner_flutter
+issue_tracker: https://github.com/yourorg/mrz_scanner_flutter/issues
+
+topics:
+  - mrz
+  - ocr
+  - scanner
+  - passport
+  - id-card
+
+environment:
+  sdk: ">=3.0.0 <4.0.0"
+  flutter: ">=3.10.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  camera: ^0.11.0
+  image_picker: ^1.1.2
+  google_mlkit_text_recognition: ^0.13.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.0
+
+flutter:
+  uses-material-design: true
